@@ -1,5 +1,5 @@
 ---
-- name: install aur packages
+- name: install AUR packages (Linux-only)
   become: no
   kewlfft.aur.aur:
     state: present
@@ -14,6 +14,7 @@
       - tflint # a Terraform linter
       - terraform-docs # Generate Terraform documentation
       - snyk # Snyk CLI scanner
+  when: ansible_facts['os_family'] == "Archlinux"
 
 - name: install base packages
   pacman:
@@ -92,6 +93,7 @@
       - mise # Mise tools versions manager
       - usage # A Specification for CLIs
     state: present
+  when: ansible_facts['os_family'] == "Archlinux"
 
 - name: Configure root
   user:
@@ -105,6 +107,8 @@
 
 - name: set timezone
   shell: timedatectl set-timezone Europe/Paris
+  when: ansible_facts['os_family'] == "Archlinux"
 
 - name: set ntp
   shell: timedatectl set-ntp true
+  when: ansible_facts['os_family'] == "Archlinux"

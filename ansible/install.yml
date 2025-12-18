@@ -3,19 +3,22 @@
   become: yes
 
   vars:
-    user: user
-    shell: /usr/bin/fish
+    user: "{{ ansible_user }}"
+    # shell: /usr/bin/fish  # Linux
+    shell:  /opt/homebrew/bin/fish #MacOS
 
   pre_tasks:
 
-    # Fix full /tmp when installing lots of AUR
+    # Fix full /tmp when installing lots of AUR (linux-only)
     - name: temp increase /tmp size
       tags: always
       shell: mount -o remount,size=5G,noatime /tmp
+      when: ansible_facts['os_family'] == "Archlinux"
 
   roles:
-    - { role: pacman, tags: pacman }
+    - { role: pacman, tags: pacman, when: ansible_facts['os_family'] == "Archlinux" }
+    - { role:  homebrew, tags: homebrew, when: ansible_facts['os_family'] == "Darwin" }
     - { role: base, tags: base }
-    - { role: aur, tags: aur }
+    - { role: aur, tags: aur, when:  ansible_facts['os_family'] == "Archlinux" }
     - { role: containers, tags: containers }
 

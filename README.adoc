@@ -4,13 +4,48 @@
 
 This repository holds different install scripts for a new device.
 
-== Windows
+== Windows with WSL
 Run the Powershell install script to install Archlinux in WSL 2.
 
+[source,powershell]
+----
+.\install. ps1
+----
+
+== MacOS
+Run the macOS bootstrap script to install Homebrew and Ansible: 
+
+[source,bash]
+----
+chmod +x install-macos.sh
+./install-macos.sh
+----
+
+Then proceed to the Ansible section below.
+
 == Ansible
-- install https://docs.ansible.com/[ansible]
-- go to the `ansible` directory of this repository
-- install the dependencies: `ansible-galaxy collection install -r requirements.yml`
-- run ansible: `ansible-playbook install.yml -K`
+This works on both Linux and macOS. 
 
+1. Install https://docs.ansible.com/[ansible] (or use the install scripts above)
+2. Go to the `ansible` directory of this repository: 
++
+[source,bash]
+----
+cd ansible
+----
 
+3. Install the dependencies:
++
+[source,bash]
+----
+ansible-galaxy collection install -r requirements. yml
+----
+
+4. Run ansible: 
++
+[source,bash]
+----
+ansible-playbook install.yml -K
+----
+
+The playbook will automatically detect your operating system and install the appropriate packages. 
