@@ -1,0 +1,110 @@
+---
+- name:  Ensure Homebrew is installed
+  stat:
+    path: /opt/homebrew/bin/brew
+  register: homebrew_check
+  failed_when: not homebrew_check.stat.exists
+  when: ansible_machine == "arm64"
+
+- name:  Ensure Homebrew is installed (Intel)
+  stat:
+    path: /usr/local/bin/brew
+  register: homebrew_check_intel
+  failed_when: not homebrew_check_intel.stat. exists
+  when: ansible_machine == "x86_64"
+
+- name: Tap Homebrew fonts
+  community.general.homebrew_tap:
+    name: homebrew/cask-fonts
+    state: present
+
+- name: Install CLI packages via Homebrew
+  community.general.homebrew:
+    name:
+      # Core tools
+      - git
+      - neovim # future of Vim
+      - vim
+      - tmux # terminal multiplexer
+      - fish # powerfull shell
+      - zsh #
+      - starship # cross-shell promp
+      # File tools
+      - exa # better ls
+      - bat # better cat
+      - tree #
+      - fzf # fuzzy finder
+      - ncdu # disk usage analyzer
+      # JSON/Data tools
+      - jq # json processor
+      - yq # yaml processor
+      # Network tools
+      - wget # downloader
+      - curl # http client
+      - nmap # port scanner
+      - tcpdump # packet analyzer
+      - netcat # network utility
+      - speedtest-cli # network speed tester
+      - bind # dns tools
+      - openssh # 
+      # System monitoring
+      - htop
+      - lsof
+      - iotop
+      # Compression
+      - unzip
+      - p7zip
+      # Security/Yubikey
+      - libfido2
+      - ykman
+      - gnupg
+      - pinentry-mac
+      # Development tools
+      - python
+      - poetry
+      - openjdk
+      - maven
+      - gradle
+      - graphviz
+      # Linting/formatting
+      - shellcheck
+      - pre-commit
+      - mypy
+      - black
+      # Other utilities
+      - rsync # sync tool
+      - expect # automation tool
+      - coreutils
+      - gnu-sed # sed GNU-style
+      - most # less alternative
+      - asciinema # terminal recorder
+      - glow # markdown cli renderer
+      - conftest 
+      - tflint # terraform linter
+      - terraform-docs # terraform documentation generator
+      - git-delta # cool delta tool for git
+      - mise # tools version manager
+      - gh # github cli
+    state: present
+    update_homebrew: yes
+
+- name: Install GUI applications via Homebrew Cask
+  community.general. homebrew_cask:
+    name:
+      - visual-studio-code
+      - google-chrome
+      - google-drive
+      - zoom
+      - vlc
+      - slack
+      - ghostty # terminal
+      - nikitabobko/tap/aerospace # tilling WM
+      - docker
+    state: present
+
+- name: Install fonts via Homebrew Cask
+  community. general.homebrew_cask:
+    name:
+      - font-jetbrains-mono-nerd-font
+      - font-noto-sans
+    state:  present
